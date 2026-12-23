@@ -679,12 +679,116 @@ body.mail-modal-open{overflow:hidden}
   .mail-act,.mail-modal-x{transition:none}
 }
 
+/* ── Track record (교육 실적) ───────────────────────────────── */
+.tr-summary{display:grid;gap:12px;margin-top:clamp(26px,4vw,40px)}
+.tr-total{
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;gap:3px;
+  padding:22px 22px 20px;border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--paper),#FBF9F4);
+  border:1px solid var(--line);box-shadow:var(--shadow-s);
+}
+.tr-total::after{
+  content:"";position:absolute;right:-46px;top:-52px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(120,174,51,.18),rgba(120,174,51,0) 68%);pointer-events:none;
+}
+.tr-total-k{font-size:.72rem;letter-spacing:.14em;color:var(--gold-deep);font-weight:700}
+.tr-total-n{display:flex;align-items:baseline;gap:6px;font-family:var(--font-serif);font-weight:700;line-height:1.15;color:var(--teal-deep)}
+.tr-total-n b{font-size:clamp(2.3rem,6vw,2.9rem);letter-spacing:-.03em}
+.tr-total-n span{font-size:.9rem;font-weight:600;color:var(--teal-mid)}
+.tr-total-d{font-size:.76rem;color:var(--muted)}
+
+.tr-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tr-field{
+  position:relative;overflow:hidden;min-width:0;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  padding:12px 12px 11px 15px;border-radius:14px;
+  background:var(--paper);border:1px solid var(--line);
+  font-family:inherit;text-align:left;cursor:pointer;
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.tr-field::before{content:"";position:absolute;inset-block:0;left:0;width:3px;background:var(--fc,var(--teal))}
+.tr-field:hover{border-color:var(--fc,var(--teal));box-shadow:var(--shadow-s);transform:translateY(-1px)}
+.tr-field-k{font-size:.78rem;font-weight:700;color:var(--teal-deep);line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.tr-field-n{font-family:var(--font-serif);font-weight:700;font-size:1.12rem;line-height:1.2;color:var(--teal-deep)}
+.tr-field-n small{font-family:var(--font-sans);font-size:.72rem;font-weight:600;color:var(--muted);margin-left:2px}
+
+.tr-highlight{
+  margin-top:14px;padding:18px 20px;border-radius:16px;
+  background:linear-gradient(180deg,var(--gold-soft),#FBF8F0);
+  border:1px solid #EAE1C9;border-left:3px solid var(--gold);
+}
+.tr-hl-title{font-family:var(--font-serif);font-weight:700;font-size:.98rem;color:#4A3F28;letter-spacing:-.02em}
+.tr-hl-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tr-hl-list li{
+  font-size:.82rem;font-weight:600;color:var(--teal-deep);line-height:1.4;
+  padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid #E6DCC4;
+  word-break:keep-all;
+}
+
+.tr-toggle-wrap{display:flex;justify-content:center;margin-top:22px}
+.tr-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:12px 24px;border-radius:999px;
+  background:var(--teal);border:1px solid var(--teal);color:#fff;
+  font-family:inherit;font-size:.92rem;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  box-shadow:0 12px 24px -16px rgba(25,68,86,.9);
+  transition:background-color .2s,border-color .2s;
+}
+.tr-toggle:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+.tr-toggle svg{width:16px;height:16px;flex:0 0 auto;transition:transform .25s}
+.tr-toggle.is-open svg{transform:rotate(180deg)}
+
+.tr-panel{margin-top:18px;scroll-margin-top:84px}
+.tr-panel[hidden]{display:none}
+.tr-tabs{
+  display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tr-tabs::-webkit-scrollbar{display:none}
+.tr-tab{
+  flex:0 0 auto;padding:9px 15px;border-radius:999px;
+  background:var(--paper);border:1px solid var(--line);
+  color:var(--muted);font-family:inherit;font-size:.84rem;font-weight:600;
+  letter-spacing:-.01em;cursor:pointer;
+  transition:background-color .2s,color .2s,border-color .2s;
+}
+.tr-tab:hover{border-color:var(--teal);color:var(--teal)}
+.tr-tab.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tr-tab .cnt{font-family:var(--font-mono);font-size:.7rem;opacity:.6;margin-left:5px}
+
+.tr-groups{display:grid;gap:12px;margin-top:16px}
+.tr-group{
+  min-width:0;padding:18px 16px 16px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow-s);
+}
+.tr-group[hidden]{display:none}
+.tr-group-title{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-serif);font-weight:700;font-size:1rem;letter-spacing:-.02em;
+  color:var(--teal-deep);padding-bottom:12px;border-bottom:1px solid var(--line-soft);
+}
+.tr-group-title::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gc,var(--teal));flex:0 0 auto}
+.tr-group-n{font-family:var(--font-mono);font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.tr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tr-chips li{
+  font-size:.8rem;line-height:1.45;color:#33454D;letter-spacing:-.01em;
+  padding:5px 11px;border-radius:999px;background:#F8F5EF;border:1px solid var(--line-soft);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+@media (prefers-reduced-motion:reduce){
+  .tr-field,.tr-toggle,.tr-toggle svg,.tr-tab{transition:none}
+}
+
 /* ── Wide layout ────────────────────────────────────────────── */
 @media (min-width:640px){
   .br-wide{display:inline}
   .pillars{grid-template-columns:repeat(3,1fr)}
   .program-grid{grid-template-columns:repeat(2,1fr)}
   .sns-grid{grid-template-columns:repeat(3,1fr)}
+  .tr-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
   .footer-in{grid-template-columns:1fr auto;align-items:start}
   .f-right{justify-items:end}
   .f-links{justify-content:flex-end}
@@ -700,6 +804,11 @@ body.mail-modal-open{overflow:hidden}
   .about-grid{grid-template-columns:.78fr 1fr;align-items:start}
   .contact-inner{grid-template-columns:1.05fr .85fr;align-items:center;gap:clamp(30px,5vw,56px)}
   .program-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:980px){
+  .tr-summary{grid-template-columns:260px 1fr;align-items:stretch}
+  .tr-total{padding:24px}
+  .tr-fields{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:380px){
   .hero-actions .btn{width:100%}
@@ -1010,11 +1119,543 @@ body.mail-modal-open{overflow:hidden}
     </div>
   </section>
 
+  <!-- ── Track record (교육 실적) ─────────────────────────── -->
+  <section class="section" id="track">
+    <div class="wrap">
+      <div class="eyebrow">
+        <span class="no">04</span>
+        <span class="rule"></span>
+        <span class="ko">교육 실적</span>
+      </div>
+      <h2 class="sec-title reveal">현장에서 쌓아 온 <em>교육 실적</em></h2>
+      <p class="sec-lead reveal">
+        공공기관·협회·대학교·학교·학원·기업·병원·복지시설까지, 인생성장센터가 직접 찾아간 곳입니다.
+        같은 기관은 한 번만 세어 중복을 뺀 숫자이며, 분야를 눌러 전체 명단을 펼쳐볼 수 있습니다.
+      </p>
+
+      <div class="tr-summary">
+        <div class="tr-total reveal">
+          <span class="tr-total-k">총 교육 기관·단체</span>
+          <span class="tr-total-n"><b>371</b><span>곳 이상</span></span>
+          <span class="tr-total-d">10개 분야 · 중복 제외 기준</span>
+        </div>
+        <div class="tr-fields reveal" id="tr-fields" role="group" aria-label="분야별 교육 실적">
+        <button type="button" class="tr-field" data-cat="public" style="--fc:#194456;--fcs:#E9F0F2">
+          <span class="tr-field-k">공공기관</span>
+          <span class="tr-field-n">84<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="assoc" style="--fc:#2A5C70;--fcs:#E9F0F2">
+          <span class="tr-field-k">협회·단체</span>
+          <span class="tr-field-n">7<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="uni" style="--fc:#54801F;--fcs:#F0F5E5">
+          <span class="tr-field-k">대학교</span>
+          <span class="tr-field-n">21<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="high" style="--fc:#5B8A22;--fcs:#F0F5E5">
+          <span class="tr-field-k">고등학교</span>
+          <span class="tr-field-n">32<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="elem" style="--fc:#94793C;--fcs:#F5F0E1">
+          <span class="tr-field-k">초등학교 &amp; 중학교</span>
+          <span class="tr-field-n">17<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="acad" style="--fc:#B59F63;--fcs:#F5F0E1">
+          <span class="tr-field-k">학원 시설</span>
+          <span class="tr-field-n">19<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="kinder" style="--fc:#194456;--fcs:#E9F0F2">
+          <span class="tr-field-k">유치원·어린이집</span>
+          <span class="tr-field-n">21<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="corp" style="--fc:#2A5C70;--fcs:#E9F0F2">
+          <span class="tr-field-k">기업</span>
+          <span class="tr-field-n">106<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="med" style="--fc:#54801F;--fcs:#F0F5E5">
+          <span class="tr-field-k">의료</span>
+          <span class="tr-field-n">33<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="welfare" style="--fc:#94793C;--fcs:#F5F0E1">
+          <span class="tr-field-k">복지시설</span>
+          <span class="tr-field-n">31<small>곳</small></span>
+        </button>
+        </div>
+      </div>
+
+      <div class="tr-highlight reveal">
+        <p class="tr-hl-title">대표 출강 기관</p>
+        <ul class="tr-hl-list">
+          <li>국민연금공단</li>
+          <li>한국전기안전공사</li>
+          <li>한국수자원공사</li>
+          <li>한국산업인력공단</li>
+          <li>전북지방경찰청</li>
+          <li>전북대</li>
+          <li>전주대</li>
+          <li>군산대</li>
+          <li>목포대</li>
+          <li>전북대학병원</li>
+          <li>삼성화재</li>
+          <li>쿠팡풀필먼트</li>
+          <li>잡코리아</li>
+          <li>메가박스</li>
+        </ul>
+      </div>
+
+      <div class="tr-toggle-wrap reveal">
+        <button type="button" class="tr-toggle" id="tr-toggle" aria-expanded="false" aria-controls="tr-panel">
+          <span class="tr-toggle-label">전체 실적 펼쳐보기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="tr-panel" id="tr-panel" hidden>
+        <div class="tr-tabs" role="tablist" aria-label="교육 실적 분야">
+        <button type="button" class="tr-tab is-on" role="tab" aria-selected="true" data-cat="all">전체<span class="cnt">371</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="public">공공기관<span class="cnt">84</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="assoc">협회·단체<span class="cnt">7</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="uni">대학교<span class="cnt">21</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="high">고등학교<span class="cnt">32</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="elem">초등학교 &amp; 중학교<span class="cnt">17</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="acad">학원 시설<span class="cnt">19</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="kinder">유치원·어린이집<span class="cnt">21</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="corp">기업<span class="cnt">106</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="med">의료<span class="cnt">33</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="welfare">복지시설<span class="cnt">31</span></button>
+        </div>
+        <div class="tr-groups" id="tr-groups">
+        <div class="tr-group" data-cat="public" style="--gc:#194456;--gcs:#E9F0F2">
+          <h3 class="tr-group-title">공공기관<span class="tr-group-n">84곳</span></h3>
+          <ul class="tr-chips">
+            <li>서울시다시서기종합지원센터</li>
+            <li>곡성군청</li>
+            <li>전주시시설관리공단</li>
+            <li>전라북도녹색일자리박람회</li>
+            <li>익산시청</li>
+            <li>전주시보건소</li>
+            <li>군산새만금컨벤션센터</li>
+            <li>익산문화체육센터</li>
+            <li>김제청소년수련관</li>
+            <li>한국산업인력공단</li>
+            <li>국민연금공단</li>
+            <li>교통안전공단</li>
+            <li>전주고용지원센터</li>
+            <li>전주보호관찰소</li>
+            <li>전주소년원</li>
+            <li>전북지방경찰청</li>
+            <li>전북경찰교육센터</li>
+            <li>전주완산경찰서</li>
+            <li>전주덕진경찰서</li>
+            <li>군산경찰서</li>
+            <li>광주지방경찰청</li>
+            <li>전북지방중소기업청</li>
+            <li>장수무진장소방서</li>
+            <li>광주교도소</li>
+            <li>전주교도소</li>
+            <li>군산교도소</li>
+            <li>정읍교도소</li>
+            <li>순천교도소</li>
+            <li>장흥교도소</li>
+            <li>해남교도소</li>
+            <li>대전교도소</li>
+            <li>청주여자교도소</li>
+            <li>목포교도소</li>
+            <li>청주교도소</li>
+            <li>충주구치소</li>
+            <li>여수남서해수산연구소</li>
+            <li>보은국토관리사무소</li>
+            <li>계룡대근무지원단</li>
+            <li>전북창조경제혁신센터</li>
+            <li>전주보훈지청</li>
+            <li>국립임실호국원</li>
+            <li>한국전기안전공사</li>
+            <li>한국장애인고용공단</li>
+            <li>경제통상진흥원</li>
+            <li>전북생물산업진흥원</li>
+            <li>서울발달장애인훈련센터</li>
+            <li>한국수자원공사</li>
+            <li>서천교육지원청</li>
+            <li>고창군여성회관</li>
+            <li>청년이음전주</li>
+            <li>완주행복복지관</li>
+            <li>부안원대동마을회관</li>
+            <li>전북인권센터</li>
+            <li>정읍시청</li>
+            <li>순창군청</li>
+            <li>전북새일센터</li>
+            <li>전주맞춤훈련센터</li>
+            <li>전북여성가족재단</li>
+            <li>정읍시가족센터</li>
+            <li>정읍일자리지원센터</li>
+            <li>내장산국립공원</li>
+            <li>공주시청</li>
+            <li>옥룡동사무소</li>
+            <li>중학동사무소</li>
+            <li>연지동사무소</li>
+            <li>시기동사무소</li>
+            <li>수성동사무소</li>
+            <li>옹동면사무소</li>
+            <li>태인읍사무소</li>
+            <li>북면사무소</li>
+            <li>산외면사무소</li>
+            <li>산내면사무소</li>
+            <li>칠보면사무소</li>
+            <li>고부면사무소</li>
+            <li>농소동사무소</li>
+            <li>팔봉면행정복지센터</li>
+            <li>서산시보건소</li>
+            <li>아산시농업기술센터</li>
+            <li>아산시수도사업소</li>
+            <li>아산시평생학습관</li>
+            <li>전남소방본부</li>
+            <li>전주사랑콜택시</li>
+            <li>임산물체험단지</li>
+            <li>정읍시립중앙도서관</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="assoc" style="--gc:#2A5C70;--gcs:#E9F0F2">
+          <h3 class="tr-group-title">협회·단체<span class="tr-group-n">7곳</span></h3>
+          <ul class="tr-chips">
+            <li>청주한국건강관리협회</li>
+            <li>대전나노종합기술원</li>
+            <li>진주바이오산업진흥원</li>
+            <li>전북교통문화연수원</li>
+            <li>한국농아인협회 익산시지부</li>
+            <li>남원남창형제 영농조합법인</li>
+            <li>충남농촌활성화지원센터</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="uni" style="--gc:#54801F;--gcs:#F0F5E5">
+          <h3 class="tr-group-title">대학교<span class="tr-group-n">21곳</span></h3>
+          <ul class="tr-chips">
+            <li>경운대</li>
+            <li>경남도립남해대</li>
+            <li>남부대</li>
+            <li>전남과학대</li>
+            <li>전북대</li>
+            <li>전북과학대</li>
+            <li>전주대</li>
+            <li>비전대</li>
+            <li>우석대</li>
+            <li>우석대학교 평생교육원</li>
+            <li>우석대학교</li>
+            <li>(주)애니설리반학교</li>
+            <li>한국폴리텍대학 김제캠퍼스</li>
+            <li>초당대</li>
+            <li>기전대</li>
+            <li>전남대</li>
+            <li>군산대</li>
+            <li>우석대학교 진천캠퍼스</li>
+            <li>전남도립대</li>
+            <li>목포대</li>
+            <li>전북과학대 국제교육원</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="high" style="--gc:#5B8A22;--gcs:#F0F5E5">
+          <h3 class="tr-group-title">고등학교<span class="tr-group-n">32곳</span></h3>
+          <ul class="tr-chips">
+            <li>여수공고</li>
+            <li>목포공고</li>
+            <li>대천여상</li>
+            <li>전주상업고</li>
+            <li>김제덕암고</li>
+            <li>익산진경여고</li>
+            <li>진안한국한방고</li>
+            <li>임실고</li>
+            <li>오수고</li>
+            <li>장계공고</li>
+            <li>고창북고</li>
+            <li>삼례공고</li>
+            <li>남원용성고</li>
+            <li>진안공고</li>
+            <li>정읍학산고</li>
+            <li>김제자영고</li>
+            <li>익산원광예술고</li>
+            <li>익산성일고</li>
+            <li>전남여상</li>
+            <li>영생고</li>
+            <li>군산상고</li>
+            <li>군산여상</li>
+            <li>목포목상고</li>
+            <li>동암고</li>
+            <li>이리공고</li>
+            <li>성심여고</li>
+            <li>진안제일고</li>
+            <li>완산여고</li>
+            <li>군산한들고</li>
+            <li>진안마령고</li>
+            <li>청주대성여상</li>
+            <li>남원제일고</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="elem" style="--gc:#94793C;--gcs:#F5F0E1">
+          <h3 class="tr-group-title">초등학교 &amp; 중학교<span class="tr-group-n">17곳</span></h3>
+          <ul class="tr-chips">
+            <li>함양수동중</li>
+            <li>광주치평중</li>
+            <li>전주중앙중</li>
+            <li>군산중앙중</li>
+            <li>익산이일중</li>
+            <li>완주용진중</li>
+            <li>진안여자중</li>
+            <li>진안중앙초</li>
+            <li>전주은화학교</li>
+            <li>임실동중</li>
+            <li>서신중</li>
+            <li>신흥중</li>
+            <li>온고을중</li>
+            <li>풍남중</li>
+            <li>효정중</li>
+            <li>양지중</li>
+            <li>익산부송중</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="acad" style="--gc:#B59F63;--gcs:#F5F0E1">
+          <h3 class="tr-group-title">학원 시설<span class="tr-group-n">19곳</span></h3>
+          <ul class="tr-chips">
+            <li>(주)3P자기경영연구소</li>
+            <li>안양베스트간호학원</li>
+            <li>평택SBS방송아카데미뷰티스쿨</li>
+            <li>제천서울간호학원</li>
+            <li>창원간호학원</li>
+            <li>청주보떼아트미용학원</li>
+            <li>대전SBS아카데미</li>
+            <li>청주SBS아카데미</li>
+            <li>전주MBC예비신부아카데미</li>
+            <li>익산아름다운사람들피부학원</li>
+            <li>전주성모간호학원</li>
+            <li>전주덕진간호학원</li>
+            <li>군산SBS방송아카데미뷰티스쿨</li>
+            <li>김제성모간호학원</li>
+            <li>전주미래간호학원</li>
+            <li>군산메디컬간호학원</li>
+            <li>익산고려간호학원</li>
+            <li>SBS뷰티스쿨 군산캠퍼스</li>
+            <li>공전요리제과제빵미용커피학원</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="kinder" style="--gc:#194456;--gcs:#E9F0F2">
+          <h3 class="tr-group-title">유치원·어린이집<span class="tr-group-n">21곳</span></h3>
+          <ul class="tr-chips">
+            <li>광양포스코어린이집</li>
+            <li>영광아이원어린이집</li>
+            <li>여수아이사랑어린이집</li>
+            <li>목포서남장애어린이집</li>
+            <li>광주빛고을어린이집</li>
+            <li>상원리나어린이집</li>
+            <li>익산샛별유치원</li>
+            <li>광주남양유치원</li>
+            <li>여수나진어린이집</li>
+            <li>동화유치원</li>
+            <li>광주꿈동산어린이집</li>
+            <li>산내들어린이집</li>
+            <li>부안연덕위어린이집</li>
+            <li>서곡해뜰유치원·어린이집</li>
+            <li>익산리라자연유치원</li>
+            <li>남원아이좋은어린이집</li>
+            <li>아이가크는숲예술어린이집</li>
+            <li>군산우리별유치원</li>
+            <li>익산천사어린이집</li>
+            <li>위버지니어스놀이학교</li>
+            <li>음성이노벨리어린이집</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="corp" style="--gc:#2A5C70;--gcs:#E9F0F2">
+          <h3 class="tr-group-title">기업<span class="tr-group-n">106곳</span></h3>
+          <ul class="tr-chips">
+            <li>케이피아이씨코포레이션</li>
+            <li>인천동부제철&amp;동부익스프레스</li>
+            <li>메가박스</li>
+            <li>한국씨티에스</li>
+            <li>보성모아레저산업</li>
+            <li>나주대방노블랜드 아파트 관리소</li>
+            <li>보령에이스기전</li>
+            <li>당진다올시스템</li>
+            <li>광양이피테크</li>
+            <li>진주중원기계</li>
+            <li>서산코넥</li>
+            <li>여수이지산업</li>
+            <li>목포CJ호남방송</li>
+            <li>청주한성운수주식회사</li>
+            <li>대전경북궁</li>
+            <li>순천현대자동차</li>
+            <li>정읍농협중앙회</li>
+            <li>(유)신일주류상사</li>
+            <li>미쏘</li>
+            <li>상관리조트</li>
+            <li>(주)서비스플러스</li>
+            <li>전북은행콜센터</li>
+            <li>전주페이퍼&amp;송담</li>
+            <li>익산동명실업</li>
+            <li>군산대영엔지니어링</li>
+            <li>익산민승실업</li>
+            <li>군산ENC</li>
+            <li>익산미담</li>
+            <li>군산에스아이엠</li>
+            <li>익산영동</li>
+            <li>군산(주)유영정공</li>
+            <li>군산필로시스</li>
+            <li>익산전북에너지서비스</li>
+            <li>청주TKID</li>
+            <li>군산세림</li>
+            <li>청주경원실업</li>
+            <li>광주동화상사</li>
+            <li>신아출판사</li>
+            <li>광주무진서비스</li>
+            <li>군산석도국제훼리</li>
+            <li>여수대광솔루션</li>
+            <li>디케이엠지스</li>
+            <li>나주사조화인코리아</li>
+            <li>군산신영목재</li>
+            <li>익산오켈케이블</li>
+            <li>삼성장례문화원</li>
+            <li>논산시벨코코리아</li>
+            <li>정읍신흥</li>
+            <li>군산카길에그리퓨리나</li>
+            <li>보광종합건설</li>
+            <li>익산서동물산</li>
+            <li>광주하나씨엔에스</li>
+            <li>익산디자인블룩</li>
+            <li>김제공덕농산물가공사업소</li>
+            <li>익산주노크래프트</li>
+            <li>마바산업</li>
+            <li>김제이엠에스세라텍</li>
+            <li>광주신한솔트</li>
+            <li>TBN전주교통방송</li>
+            <li>군산현대자동차</li>
+            <li>군산지관</li>
+            <li>김제금전기업</li>
+            <li>호평중공업</li>
+            <li>서기산업</li>
+            <li>목포(유)씨엠에스서비스</li>
+            <li>김제호야택시</li>
+            <li>정읍삼호유황오리</li>
+            <li>군산백광산업(주)</li>
+            <li>익산삼화그린웰</li>
+            <li>순천(주)정우</li>
+            <li>농업회사법인 고은 유한회사</li>
+            <li>(주)위누</li>
+            <li>남원(주)케이에스아이</li>
+            <li>익산제일사료주식회사</li>
+            <li>(주)케이웍스</li>
+            <li>여수금호화학</li>
+            <li>베스트인</li>
+            <li>서인프린텍</li>
+            <li>쿠팡풀필먼트</li>
+            <li>대전(주)파인텔레콤</li>
+            <li>다상기공</li>
+            <li>광주삼보건설</li>
+            <li>엔시팅</li>
+            <li>헤즈테크</li>
+            <li>인에코</li>
+            <li>온고</li>
+            <li>픈웨이브</li>
+            <li>펜포머</li>
+            <li>푸르향</li>
+            <li>창해에탄올</li>
+            <li>혜전건설</li>
+            <li>신협</li>
+            <li>청하</li>
+            <li>광주SK매직</li>
+            <li>전주삼성화재</li>
+            <li>익산삼성화재</li>
+            <li>통영삼성화재</li>
+            <li>광주삼성화재</li>
+            <li>순천삼성화재</li>
+            <li>창원삼성화재</li>
+            <li>경주삼성화재</li>
+            <li>나주삼성화재</li>
+            <li>대전삼성화재</li>
+            <li>전북고속</li>
+            <li>잡코리아</li>
+            <li>캠코FMC</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="med" style="--gc:#54801F;--gcs:#F0F5E5">
+          <h3 class="tr-group-title">의료<span class="tr-group-n">33곳</span></h3>
+          <ul class="tr-chips">
+            <li>홍성홍주요양병원</li>
+            <li>곡성큰길요양병원</li>
+            <li>청주성모병원</li>
+            <li>원광대전주한방병원</li>
+            <li>전북대학병원</li>
+            <li>락한의원</li>
+            <li>락가정의학과</li>
+            <li>효사랑가족요양병원</li>
+            <li>익산모현아름다운클리닉</li>
+            <li>군산한국병원</li>
+            <li>세나산부인과</li>
+            <li>학산요양병원</li>
+            <li>완주요양병원</li>
+            <li>아름다운노인병원</li>
+            <li>한사랑요양병원</li>
+            <li>필스토리 피부과</li>
+            <li>익산엔젤요양병원</li>
+            <li>성바오로복지병원</li>
+            <li>보가치과</li>
+            <li>예스의원</li>
+            <li>마디정형외과</li>
+            <li>소양예수재활원</li>
+            <li>행복드림요양병원</li>
+            <li>전일홈킨스병원</li>
+            <li>정성산부인과</li>
+            <li>행복한요양병원</li>
+            <li>군산효자요양병원</li>
+            <li>군산의료원</li>
+            <li>김제한솔정형외과</li>
+            <li>한솔내과</li>
+            <li>진주이성수안과의원</li>
+            <li>군산한양정형외과</li>
+            <li>임실군보건의료원</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="welfare" style="--gc:#94793C;--gcs:#F5F0E1">
+          <h3 class="tr-group-title">복지시설<span class="tr-group-n">31곳</span></h3>
+          <ul class="tr-chips">
+            <li>한국시각장애인연합회</li>
+            <li>광주보람의집복지시설</li>
+            <li>전북작은자의장애인자립센터</li>
+            <li>남원평화의집</li>
+            <li>김제지역자활센터</li>
+            <li>임실지역자활센터</li>
+            <li>완주지역자활센터</li>
+            <li>군산지역자활센터</li>
+            <li>군산한마음지역자활센터</li>
+            <li>기쁨누리</li>
+            <li>익산원광지역자활센터</li>
+            <li>정읍즐거운노인복지센터</li>
+            <li>남원하늘빛사랑원</li>
+            <li>정읍온누리행복한집요양원</li>
+            <li>임실군노인복지관</li>
+            <li>사천시니어클럽</li>
+            <li>대전국제문화교류단</li>
+            <li>전주양지노인복지관</li>
+            <li>동여수노인복지관</li>
+            <li>함평군노인복지관</li>
+            <li>전북광역자활센터</li>
+            <li>두드림사회적협동조합</li>
+            <li>완주전북푸른학교</li>
+            <li>대한노인회</li>
+            <li>전북노인일자리센터</li>
+            <li>정읍시니어클럽</li>
+            <li>광주중앙노인복지센터</li>
+            <li>장성시니어클럽</li>
+            <li>정읍지역자활센터</li>
+            <li>정읍시노인복지관</li>
+            <li>나눔빌</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Lecture gallery ─────────────────────────────────── -->
   <section class="section" id="gallery">
     <div class="wrap">
       <div class="eyebrow">
-        <span class="no">04</span>
+        <span class="no">05</span>
         <span class="rule"></span>
         <span class="ko">강의 현장</span>
       </div>
@@ -1052,7 +1693,7 @@ body.mail-modal-open{overflow:hidden}
   <section class="section" id="channel">
     <div class="wrap">
       <div class="eyebrow">
-        <span class="no">05</span>
+        <span class="no">06</span>
         <span class="rule"></span>
         <span class="ko">온라인 채널</span>
       </div>
@@ -1106,7 +1747,7 @@ body.mail-modal-open{overflow:hidden}
         <div class="contact-inner">
           <div>
             <div class="eyebrow">
-              <span class="no">06</span>
+              <span class="no">07</span>
               <span class="rule"></span>
               <span class="ko">교육 · 코칭 문의</span>
             </div>
@@ -1177,6 +1818,7 @@ body.mail-modal-open{overflow:hidden}
         <a href="#intro">소개</a>
         <a href="#programs">교육 프로그램</a>
         <a href="#about">강사 프로필</a>
+        <a href="#track">교육 실적</a>
         <a href="#gallery">강의 현장</a>
         <a href="#contact">교육·코칭 문의</a>
       </nav>
@@ -1387,6 +2029,53 @@ var KAKAO_URL = "https://open.kakao.com/o/sau03r1i";
       });
     });
   });
+})();
+
+/* ── 교육 실적: 펼쳐보기 · 분야 탭 ──────────────────────────── */
+(function () {
+  var toggle = document.getElementById("tr-toggle");
+  var panel = document.getElementById("tr-panel");
+  if (!toggle || !panel) return;
+  var label = toggle.querySelector(".tr-toggle-label");
+  var tabs = Array.prototype.slice.call(panel.querySelectorAll(".tr-tab"));
+  var groups = Array.prototype.slice.call(panel.querySelectorAll(".tr-group"));
+  var fields = Array.prototype.slice.call(document.querySelectorAll(".tr-field"));
+  var openText = "전체 실적 펼쳐보기";
+  var closeText = "전체 실적 접기";
+
+  function selectCat(cat) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-cat") === cat;
+      t.classList.toggle("is-on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    groups.forEach(function (g) {
+      g.hidden = !(cat === "all" || g.getAttribute("data-cat") === cat);
+    });
+  }
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.classList.toggle("is-open", open);
+    if (label) label.textContent = open ? closeText : openText;
+  }
+
+  toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { selectCat(t.getAttribute("data-cat")); });
+  });
+
+  fields.forEach(function (f) {
+    f.addEventListener("click", function () {
+      selectCat(f.getAttribute("data-cat"));
+      setOpen(true);
+      if (panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  selectCat("all");
 })();
 
 /* ── 나타나기 ────────────────────────────────────────────── */
