@@ -808,7 +808,7 @@ body.mail-modal-open{overflow:hidden}
 @media (min-width:980px){
   .tr-summary{grid-template-columns:260px 1fr;align-items:stretch}
   .tr-total{padding:24px}
-  .tr-fields{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tr-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:380px){
   .hero-actions .btn{width:100%}
@@ -1129,7 +1129,7 @@ body.mail-modal-open{overflow:hidden}
       </div>
       <h2 class="sec-title reveal">현장에서 쌓아 온 <em>교육 실적</em></h2>
       <p class="sec-lead reveal">
-        공공기관·협회·대학교·학교·학원·기업·병원·복지시설까지, 인생성장센터가 직접 찾아간 곳입니다.
+        공공기관·지자체, 기업, 대학·학교, 의료·병원, 복지·협회·단체, 학원·유아교육까지 — 인생성장센터가 직접 찾아간 곳입니다.
         같은 기관은 한 번만 세어 중복을 뺀 숫자이며, 분야를 눌러 전체 명단을 펼쳐볼 수 있습니다.
       </p>
 
@@ -1137,48 +1137,32 @@ body.mail-modal-open{overflow:hidden}
         <div class="tr-total reveal">
           <span class="tr-total-k">총 교육 기관·단체</span>
           <span class="tr-total-n"><b>372</b><span>곳 이상</span></span>
-          <span class="tr-total-d">10개 분야 · 중복 제외 기준</span>
+          <span class="tr-total-d">6개 분야 · 중복 제외 기준</span>
         </div>
         <div class="tr-fields reveal" id="tr-fields" role="group" aria-label="분야별 교육 실적">
         <button type="button" class="tr-field" data-cat="public" style="--fc:#194456;--fcs:#E9F0F2">
-          <span class="tr-field-k">공공기관</span>
-          <span class="tr-field-n">85<small>곳</small></span>
+          <span class="tr-field-k">공공기관·지자체</span>
+          <span class="tr-field-n">91<small>곳</small></span>
         </button>
-        <button type="button" class="tr-field" data-cat="assoc" style="--fc:#2A5C70;--fcs:#E9F0F2">
-          <span class="tr-field-k">협회·단체</span>
-          <span class="tr-field-n">7<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="uni" style="--fc:#54801F;--fcs:#F0F5E5">
-          <span class="tr-field-k">대학교</span>
-          <span class="tr-field-n">21<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="high" style="--fc:#5B8A22;--fcs:#F0F5E5">
-          <span class="tr-field-k">고등학교</span>
-          <span class="tr-field-n">32<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="elem" style="--fc:#94793C;--fcs:#F5F0E1">
-          <span class="tr-field-k">초등학교 &amp; 중학교</span>
-          <span class="tr-field-n">17<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="acad" style="--fc:#B59F63;--fcs:#F5F0E1">
-          <span class="tr-field-k">학원 시설</span>
-          <span class="tr-field-n">19<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="kinder" style="--fc:#194456;--fcs:#E9F0F2">
-          <span class="tr-field-k">유치원·어린이집</span>
-          <span class="tr-field-n">21<small>곳</small></span>
-        </button>
-        <button type="button" class="tr-field" data-cat="corp" style="--fc:#2A5C70;--fcs:#E9F0F2">
+        <button type="button" class="tr-field" data-cat="corp" style="--fc:#194456;--fcs:#E9F0F2">
           <span class="tr-field-k">기업</span>
           <span class="tr-field-n">106<small>곳</small></span>
         </button>
+        <button type="button" class="tr-field" data-cat="school" style="--fc:#54801F;--fcs:#F0F5E5">
+          <span class="tr-field-k">대학·학교</span>
+          <span class="tr-field-n">70<small>곳</small></span>
+        </button>
         <button type="button" class="tr-field" data-cat="med" style="--fc:#54801F;--fcs:#F0F5E5">
-          <span class="tr-field-k">의료</span>
-          <span class="tr-field-n">33<small>곳</small></span>
+          <span class="tr-field-k">의료·병원</span>
+          <span class="tr-field-n">32<small>곳</small></span>
         </button>
         <button type="button" class="tr-field" data-cat="welfare" style="--fc:#94793C;--fcs:#F5F0E1">
-          <span class="tr-field-k">복지시설</span>
-          <span class="tr-field-n">31<small>곳</small></span>
+          <span class="tr-field-k">복지·협회·단체</span>
+          <span class="tr-field-n">34<small>곳</small></span>
+        </button>
+        <button type="button" class="tr-field" data-cat="acad" style="--fc:#94793C;--fcs:#F5F0E1">
+          <span class="tr-field-k">학원·유아교육</span>
+          <span class="tr-field-n">39<small>곳</small></span>
         </button>
         </div>
       </div>
@@ -1212,21 +1196,17 @@ body.mail-modal-open{overflow:hidden}
 
       <div class="tr-panel" id="tr-panel" hidden>
         <div class="tr-tabs" role="tablist" aria-label="교육 실적 분야">
-        <button type="button" class="tr-tab is-on" role="tab" aria-selected="true" data-cat="all">전체<span class="cnt">372</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="public">공공기관<span class="cnt">85</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="assoc">협회·단체<span class="cnt">7</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="uni">대학교<span class="cnt">21</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="high">고등학교<span class="cnt">32</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="elem">초등학교 &amp; 중학교<span class="cnt">17</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="acad">학원 시설<span class="cnt">19</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="kinder">유치원·어린이집<span class="cnt">21</span></button>
+        <button type="button" class="tr-tab is-on" role="tab" aria-selected="true" data-cat="all">전체 <span class="cnt">(372)</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="public">공공기관·지자체<span class="cnt">91</span></button>
         <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="corp">기업<span class="cnt">106</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="med">의료<span class="cnt">33</span></button>
-        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="welfare">복지시설<span class="cnt">31</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="school">대학·학교<span class="cnt">70</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="med">의료·병원<span class="cnt">32</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="welfare">복지·협회·단체<span class="cnt">34</span></button>
+        <button type="button" class="tr-tab" role="tab" aria-selected="false" data-cat="acad">학원·유아교육<span class="cnt">39</span></button>
         </div>
         <div class="tr-groups" id="tr-groups">
         <div class="tr-group" data-cat="public" style="--gc:#194456;--gcs:#E9F0F2">
-          <h3 class="tr-group-title">공공기관<span class="tr-group-n">85곳</span></h3>
+          <h3 class="tr-group-title">공공기관·지자체<span class="tr-group-n">91곳</span></h3>
           <ul class="tr-chips">
             <li>서울시다시서기종합지원센터</li>
             <li>곡성군청</li>
@@ -1279,7 +1259,6 @@ body.mail-modal-open{overflow:hidden}
             <li>서천교육지원청</li>
             <li>고창군여성회관</li>
             <li>청년이음전주</li>
-            <li>완주행복복지관</li>
             <li>부안원대동마을회관</li>
             <li>전북인권센터</li>
             <li>정읍시청</li>
@@ -1313,156 +1292,16 @@ body.mail-modal-open{overflow:hidden}
             <li>전주사랑콜택시</li>
             <li>임산물체험단지</li>
             <li>정읍시립중앙도서관</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="assoc" style="--gc:#2A5C70;--gcs:#E9F0F2">
-          <h3 class="tr-group-title">협회·단체<span class="tr-group-n">7곳</span></h3>
-          <ul class="tr-chips">
-            <li>청주한국건강관리협회</li>
+            <li>캠코FMC</li>
+            <li>TBN전주교통방송</li>
             <li>대전나노종합기술원</li>
             <li>진주바이오산업진흥원</li>
             <li>전북교통문화연수원</li>
-            <li>한국농아인협회 익산시지부</li>
-            <li>남원남창형제 영농조합법인</li>
             <li>충남농촌활성화지원센터</li>
+            <li>임실군보건의료원</li>
           </ul>
         </div>
-        <div class="tr-group" data-cat="uni" style="--gc:#54801F;--gcs:#F0F5E5">
-          <h3 class="tr-group-title">대학교<span class="tr-group-n">21곳</span></h3>
-          <ul class="tr-chips">
-            <li>경운대</li>
-            <li>경남도립남해대</li>
-            <li>남부대</li>
-            <li>전남과학대</li>
-            <li>전북대</li>
-            <li>전북과학대</li>
-            <li>전주대</li>
-            <li>비전대</li>
-            <li>우석대</li>
-            <li>우석대학교 평생교육원</li>
-            <li>우석대학교</li>
-            <li>(주)애니설리반학교</li>
-            <li>한국폴리텍대학 김제캠퍼스</li>
-            <li>초당대</li>
-            <li>기전대</li>
-            <li>전남대</li>
-            <li>군산대</li>
-            <li>우석대학교 진천캠퍼스</li>
-            <li>전남도립대</li>
-            <li>목포대</li>
-            <li>전북과학대 국제교육원</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="high" style="--gc:#5B8A22;--gcs:#F0F5E5">
-          <h3 class="tr-group-title">고등학교<span class="tr-group-n">32곳</span></h3>
-          <ul class="tr-chips">
-            <li>여수공고</li>
-            <li>목포공고</li>
-            <li>대천여상</li>
-            <li>전주상업고</li>
-            <li>김제덕암고</li>
-            <li>익산진경여고</li>
-            <li>진안한국한방고</li>
-            <li>임실고</li>
-            <li>오수고</li>
-            <li>장계공고</li>
-            <li>고창북고</li>
-            <li>삼례공고</li>
-            <li>남원용성고</li>
-            <li>진안공고</li>
-            <li>정읍학산고</li>
-            <li>김제자영고</li>
-            <li>익산원광예술고</li>
-            <li>익산성일고</li>
-            <li>전남여상</li>
-            <li>영생고</li>
-            <li>군산상고</li>
-            <li>군산여상</li>
-            <li>목포목상고</li>
-            <li>동암고</li>
-            <li>이리공고</li>
-            <li>성심여고</li>
-            <li>진안제일고</li>
-            <li>완산여고</li>
-            <li>군산한들고</li>
-            <li>진안마령고</li>
-            <li>청주대성여상</li>
-            <li>남원제일고</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="elem" style="--gc:#94793C;--gcs:#F5F0E1">
-          <h3 class="tr-group-title">초등학교 &amp; 중학교<span class="tr-group-n">17곳</span></h3>
-          <ul class="tr-chips">
-            <li>함양수동중</li>
-            <li>광주치평중</li>
-            <li>전주중앙중</li>
-            <li>군산중앙중</li>
-            <li>익산이일중</li>
-            <li>완주용진중</li>
-            <li>진안여자중</li>
-            <li>진안중앙초</li>
-            <li>전주은화학교</li>
-            <li>임실동중</li>
-            <li>서신중</li>
-            <li>신흥중</li>
-            <li>온고을중</li>
-            <li>풍남중</li>
-            <li>효정중</li>
-            <li>양지중</li>
-            <li>익산부송중</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="acad" style="--gc:#B59F63;--gcs:#F5F0E1">
-          <h3 class="tr-group-title">학원 시설<span class="tr-group-n">19곳</span></h3>
-          <ul class="tr-chips">
-            <li>(주)3P자기경영연구소</li>
-            <li>안양베스트간호학원</li>
-            <li>평택SBS방송아카데미뷰티스쿨</li>
-            <li>제천서울간호학원</li>
-            <li>창원간호학원</li>
-            <li>청주보떼아트미용학원</li>
-            <li>대전SBS아카데미</li>
-            <li>청주SBS아카데미</li>
-            <li>전주MBC예비신부아카데미</li>
-            <li>익산아름다운사람들피부학원</li>
-            <li>전주성모간호학원</li>
-            <li>전주덕진간호학원</li>
-            <li>군산SBS방송아카데미뷰티스쿨</li>
-            <li>김제성모간호학원</li>
-            <li>전주미래간호학원</li>
-            <li>군산메디컬간호학원</li>
-            <li>익산고려간호학원</li>
-            <li>SBS뷰티스쿨 군산캠퍼스</li>
-            <li>공전요리제과제빵미용커피학원</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="kinder" style="--gc:#194456;--gcs:#E9F0F2">
-          <h3 class="tr-group-title">유치원·어린이집<span class="tr-group-n">21곳</span></h3>
-          <ul class="tr-chips">
-            <li>광양포스코어린이집</li>
-            <li>영광아이원어린이집</li>
-            <li>여수아이사랑어린이집</li>
-            <li>목포서남장애어린이집</li>
-            <li>광주빛고을어린이집</li>
-            <li>상원리나어린이집</li>
-            <li>익산샛별유치원</li>
-            <li>광주남양유치원</li>
-            <li>여수나진어린이집</li>
-            <li>동화유치원</li>
-            <li>광주꿈동산어린이집</li>
-            <li>산내들어린이집</li>
-            <li>부안연덕위어린이집</li>
-            <li>서곡해뜰유치원·어린이집</li>
-            <li>익산리라자연유치원</li>
-            <li>남원아이좋은어린이집</li>
-            <li>아이가크는숲예술어린이집</li>
-            <li>군산우리별유치원</li>
-            <li>익산천사어린이집</li>
-            <li>위버지니어스놀이학교</li>
-            <li>음성이노벨리어린이집</li>
-          </ul>
-        </div>
-        <div class="tr-group" data-cat="corp" style="--gc:#2A5C70;--gcs:#E9F0F2">
+        <div class="tr-group" data-cat="corp" style="--gc:#194456;--gcs:#E9F0F2">
           <h3 class="tr-group-title">기업<span class="tr-group-n">106곳</span></h3>
           <ul class="tr-chips">
             <li>케이피아이씨코포레이션</li>
@@ -1523,7 +1362,6 @@ body.mail-modal-open{overflow:hidden}
             <li>마바산업</li>
             <li>김제이엠에스세라텍</li>
             <li>광주신한솔트</li>
-            <li>TBN전주교통방송</li>
             <li>군산현대자동차</li>
             <li>군산지관</li>
             <li>김제금전기업</li>
@@ -1551,7 +1389,7 @@ body.mail-modal-open{overflow:hidden}
             <li>헤즈테크</li>
             <li>인에코</li>
             <li>온고</li>
-            <li>픈웨이브</li>
+            <li>펀웨이브</li>
             <li>펜포머</li>
             <li>푸르향</li>
             <li>창해에탄올</li>
@@ -1570,11 +1408,87 @@ body.mail-modal-open{overflow:hidden}
             <li>대전삼성화재</li>
             <li>전북고속</li>
             <li>잡코리아</li>
-            <li>캠코FMC</li>
+            <li>남원남창형제 영농조합법인</li>
+            <li>(주)3P자기경영연구소</li>
+          </ul>
+        </div>
+        <div class="tr-group" data-cat="school" style="--gc:#54801F;--gcs:#F0F5E5">
+          <h3 class="tr-group-title">대학·학교<span class="tr-group-n">70곳</span></h3>
+          <ul class="tr-chips">
+            <li>경운대</li>
+            <li>경남도립남해대</li>
+            <li>남부대</li>
+            <li>전남과학대</li>
+            <li>전북대</li>
+            <li>전북과학대</li>
+            <li>전주대</li>
+            <li>비전대</li>
+            <li>우석대</li>
+            <li>우석대학교 평생교육원</li>
+            <li>우석대학교</li>
+            <li>(주)애니설리반학교</li>
+            <li>한국폴리텍대학 김제캠퍼스</li>
+            <li>초당대</li>
+            <li>기전대</li>
+            <li>전남대</li>
+            <li>군산대</li>
+            <li>우석대학교 진천캠퍼스</li>
+            <li>전남도립대</li>
+            <li>목포대</li>
+            <li>전북과학대 국제교육원</li>
+            <li>여수공고</li>
+            <li>목포공고</li>
+            <li>대천여상</li>
+            <li>전주상업고</li>
+            <li>김제덕암고</li>
+            <li>익산진경여고</li>
+            <li>진안한국한방고</li>
+            <li>임실고</li>
+            <li>오수고</li>
+            <li>장계공고</li>
+            <li>고창북고</li>
+            <li>삼례공고</li>
+            <li>남원용성고</li>
+            <li>진안공고</li>
+            <li>정읍학산고</li>
+            <li>김제자영고</li>
+            <li>익산원광예술고</li>
+            <li>익산성일고</li>
+            <li>전남여상</li>
+            <li>영생고</li>
+            <li>군산상고</li>
+            <li>군산여상</li>
+            <li>목포목상고</li>
+            <li>동암고</li>
+            <li>이리공고</li>
+            <li>성심여고</li>
+            <li>진안제일고</li>
+            <li>완산여고</li>
+            <li>군산한들고</li>
+            <li>진안마령고</li>
+            <li>청주대성여상</li>
+            <li>남원제일고</li>
+            <li>함양수동중</li>
+            <li>광주치평중</li>
+            <li>전주중앙중</li>
+            <li>군산중앙중</li>
+            <li>익산이일중</li>
+            <li>완주용진중</li>
+            <li>진안여자중</li>
+            <li>진안중앙초</li>
+            <li>전주은화학교</li>
+            <li>임실동중</li>
+            <li>서신중</li>
+            <li>신흥중</li>
+            <li>온고을중</li>
+            <li>풍남중</li>
+            <li>효정중</li>
+            <li>양지중</li>
+            <li>익산부송중</li>
           </ul>
         </div>
         <div class="tr-group" data-cat="med" style="--gc:#54801F;--gcs:#F0F5E5">
-          <h3 class="tr-group-title">의료<span class="tr-group-n">33곳</span></h3>
+          <h3 class="tr-group-title">의료·병원<span class="tr-group-n">32곳</span></h3>
           <ul class="tr-chips">
             <li>홍성홍주요양병원</li>
             <li>곡성큰길요양병원</li>
@@ -1599,7 +1513,7 @@ body.mail-modal-open{overflow:hidden}
             <li>마디정형외과</li>
             <li>소양예수재활원</li>
             <li>행복드림요양병원</li>
-            <li>전일홈킨스병원</li>
+            <li>전일홉킨스병원</li>
             <li>정성산부인과</li>
             <li>행복한요양병원</li>
             <li>군산효자요양병원</li>
@@ -1608,11 +1522,10 @@ body.mail-modal-open{overflow:hidden}
             <li>한솔내과</li>
             <li>진주이성수안과의원</li>
             <li>군산한양정형외과</li>
-            <li>임실군보건의료원</li>
           </ul>
         </div>
         <div class="tr-group" data-cat="welfare" style="--gc:#94793C;--gcs:#F5F0E1">
-          <h3 class="tr-group-title">복지시설<span class="tr-group-n">31곳</span></h3>
+          <h3 class="tr-group-title">복지·협회·단체<span class="tr-group-n">34곳</span></h3>
           <ul class="tr-chips">
             <li>한국시각장애인연합회</li>
             <li>광주보람의집복지시설</li>
@@ -1645,7 +1558,55 @@ body.mail-modal-open{overflow:hidden}
             <li>정읍지역자활센터</li>
             <li>정읍시노인복지관</li>
             <li>나눔빌</li>
+            <li>완주행복복지관</li>
+            <li>청주한국건강관리협회</li>
+            <li>한국농아인협회 익산시지부</li>
           </ul>
+        </div>
+        <div class="tr-group" data-cat="acad" style="--gc:#94793C;--gcs:#F5F0E1">
+          <h3 class="tr-group-title">학원·유아교육<span class="tr-group-n">39곳</span></h3>
+          <ul class="tr-chips">
+            <li>안양베스트간호학원</li>
+            <li>평택SBS방송아카데미뷰티스쿨</li>
+            <li>제천서울간호학원</li>
+            <li>창원간호학원</li>
+            <li>청주보떼아트미용학원</li>
+            <li>대전SBS아카데미</li>
+            <li>청주SBS아카데미</li>
+            <li>전주MBC예비신부아카데미</li>
+            <li>익산아름다운사람들피부학원</li>
+            <li>전주성모간호학원</li>
+            <li>전주덕진간호학원</li>
+            <li>군산SBS방송아카데미뷰티스쿨</li>
+            <li>김제성모간호학원</li>
+            <li>전주미래간호학원</li>
+            <li>군산메디컬간호학원</li>
+            <li>익산고려간호학원</li>
+            <li>SBS뷰티스쿨 군산캠퍼스</li>
+            <li>공전요리제과제빵미용커피학원</li>
+            <li>광양포스코어린이집</li>
+            <li>영광아이원어린이집</li>
+            <li>여수아이사랑어린이집</li>
+            <li>목포서남장애어린이집</li>
+            <li>광주빛고을어린이집</li>
+            <li>상원리나어린이집</li>
+            <li>익산샛별유치원</li>
+            <li>광주남양유치원</li>
+            <li>여수나진어린이집</li>
+            <li>동화유치원</li>
+            <li>광주꿈동산어린이집</li>
+            <li>산내들어린이집</li>
+            <li>부안연덕위어린이집</li>
+            <li>서곡해뜰유치원·어린이집</li>
+            <li>익산리라자연유치원</li>
+            <li>남원아이좋은어린이집</li>
+            <li>아이가크는숲예술어린이집</li>
+            <li>군산우리별유치원</li>
+            <li>익산천사어린이집</li>
+            <li>위버지니어스놀이학교</li>
+            <li>음성이노벨리어린이집</li>
+          </ul>
+        </div>
         </div>
         </div>
       </div>
